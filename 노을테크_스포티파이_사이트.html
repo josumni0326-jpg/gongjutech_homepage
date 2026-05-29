@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoEulTech | 노을AI</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #181818;
+      --surface-2: #1f1f1f;
+      --surface-3: #252525;
+      --surface-4: #2a2a2a;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --soft: #cbcbcb;
+      --green: #1ed760;
+      --green-dark: #1db954;
+      --blue: #539df5;
+      --orange: #ffa42b;
+      --red: #f3727f;
+      --shadow-heavy: rgba(0, 0, 0, .5) 0 8px 24px;
+      --shadow-card: rgba(0, 0, 0, .3) 0 8px 8px;
+      --font: SpotifyMixUI, CircularSp-Arab, CircularSp-Hebr, CircularSp-Cyrl, CircularSp-Grek, CircularSp-Deva, "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Malgun Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--font);
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 16px;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav a {
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 9999px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: currentColor;
+    }
+
+    .library {
+      margin-top: auto;
+      padding: 14px;
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .library strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .library span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .main {
+      min-width: 0;
+      background:
+        linear-gradient(180deg, rgba(30, 215, 96, .12), rgba(18, 18, 18, 0) 260px),
+        var(--bg);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 72px;
+      padding: 16px 32px;
+      background: rgba(18, 18, 18, .88);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--text);
+      background: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .search {
+      width: min(430px, 100%);
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 500px;
+      padding: 0 18px 0 46px;
+      color: var(--text);
+      background: var(--surface-2);
+      box-shadow: rgb(18, 18, 18) 0 1px 0, rgb(124, 124, 124) 0 0 0 1px inset;
+      outline: 0;
+    }
+
+    .search .icon {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 9999px;
+      padding: 11px 18px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.primary {
+      background: var(--green);
+      color: #000;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+
+    .content {
+      padding: 22px 32px 36px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero {
+      min-height: 420px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+      gap: 28px;
+      align-items: end;
+      padding: 30px;
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow-heavy);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 18px;
+      align-content: end;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(36px, 5vw, 74px);
+      line-height: .98;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 670px;
+      color: var(--soft);
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .play {
+      width: 56px;
+      height: 56px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+    }
+
+    .outline-pill {
+      border: 1px solid #7c7c7c;
+      border-radius: 9999px;
+      padding: 12px 18px;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .product-visual {
+      align-self: stretch;
+      min-height: 330px;
+      border-radius: 8px;
+      background: #0c0c0c;
+      box-shadow: var(--shadow-heavy);
+      padding: 16px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .visual-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface-4);
+    }
+
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      color: #000;
+      background: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .screen-card {
+      min-height: 120px;
+      padding: 14px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+    }
+
+    .screen-card.wide {
+      grid-column: 1 / -1;
+      min-height: 134px;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .big-number {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .bars {
+      display: grid;
+      gap: 7px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 9999px;
+      background: #333;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .bar.blue span {
+      background: var(--blue);
+    }
+
+    .bar.orange span {
+      background: var(--orange);
+    }
+
+    .invoice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .invoice {
+      min-height: 62px;
+      border-radius: 6px;
+      background: #141414;
+      box-shadow: rgb(58, 58, 58) 0 0 0 1px inset;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .line {
+      height: 6px;
+      border-radius: 9999px;
+      background: #404040;
+    }
+
+    .line.short {
+      width: 58%;
+      background: var(--green);
+    }
+
+    section {
+      display: grid;
+      gap: 16px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      padding: 18px;
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-3);
+      transform: translateY(-2px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat span,
+    .card p,
+    .role li,
+    .timeline li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cover {
+      aspect-ratio: 1 / .72;
+      border-radius: 6px;
+      background: #0f0f0f;
+      margin-bottom: 14px;
+      padding: 14px;
+      display: grid;
+      align-content: end;
+      gap: 8px;
+      overflow: hidden;
+      box-shadow: rgb(55, 55, 55) 0 0 0 1px inset;
+    }
+
+    .cover.tax {
+      background:
+        linear-gradient(135deg, rgba(30, 215, 96, .85), rgba(83, 157, 245, .55)),
+        #111;
+    }
+
+    .cover.enterprise {
+      background:
+        linear-gradient(135deg, rgba(83, 157, 245, .85), rgba(243, 114, 127, .5)),
+        #111;
+    }
+
+    .cover.global {
+      background:
+        linear-gradient(135deg, rgba(255, 164, 43, .86), rgba(30, 215, 96, .48)),
+        #111;
+    }
+
+    .cover span {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .72);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+      align-items: start;
+    }
+
+    .timeline,
+    .role ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .step {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .org {
+      padding: 18px;
+      border-radius: 8px;
+      background: #0f0f0f;
+      color: var(--soft);
+      overflow: auto;
+      line-height: 1.65;
+      font-size: 13px;
+      box-shadow: rgb(55, 55, 55) 0 0 0 1px inset;
+    }
+
+    .roles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .role {
+      display: grid;
+      gap: 12px;
+    }
+
+    .role-tag {
+      width: fit-content;
+      border-radius: 2px;
+      padding: 3px 7px;
+      background: var(--surface-2);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .benefits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border-radius: 9999px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      color: var(--soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .player {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      min-height: 86px;
+      padding: 12px 18px;
+      border-top: 1px solid #282828;
+      background: #000;
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.2fr) minmax(180px, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      background:
+        linear-gradient(135deg, rgba(30, 215, 96, .9), rgba(83, 157, 245, .72)),
+        #111;
+      flex: 0 0 auto;
+    }
+
+    .now strong,
+    .now span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .now strong {
+      font-size: 14px;
+    }
+
+    .now span {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 9px;
+      justify-items: center;
+    }
+
+    .control-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .small-circle {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--text);
+      background: transparent;
+      display: grid;
+      place-items: center;
+    }
+
+    .small-circle.main {
+      color: #000;
+      background: var(--text);
+    }
+
+    .progress {
+      width: min(420px, 100%);
+      display: grid;
+      grid-template-columns: 34px 1fr 34px;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .track {
+      height: 4px;
+      border-radius: 9999px;
+      background: #4d4d4d;
+      overflow: hidden;
+    }
+
+    .track span {
+      display: block;
+      width: 58%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .security {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      .app {
+        grid-template-columns: 88px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        padding: 20px 10px;
+        align-items: center;
+      }
+
+      .brand span,
+      .nav span,
+      .library {
+        display: none;
+      }
+
+      .nav a {
+        width: 52px;
+        height: 52px;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .roles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        display: block;
+        padding-bottom: 132px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 30;
+        height: 62px;
+        padding: 6px 10px;
+        flex-direction: row;
+        justify-content: center;
+        border-top: 1px solid #282828;
+      }
+
+      .brand {
+        display: none;
+      }
+
+      .nav {
+        width: 100%;
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .nav a {
+        width: auto;
+        height: 50px;
+        border-radius: 8px;
+      }
+
+      .topbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+      }
+
+      .top-actions {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .top-actions .pill {
+        flex: 1;
+        text-align: center;
+      }
+
+      .content {
+        padding: 18px 16px 28px;
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 20px;
+      }
+
+      .product-visual {
+        min-height: 280px;
+      }
+
+      .stats,
+      .features,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .roles {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: grid;
+      }
+
+      .player {
+        bottom: 62px;
+        grid-template-columns: 1fr;
+        min-height: 70px;
+        padding: 8px 12px;
+      }
+
+      .controls,
+      .security {
+        display: none;
+      }
+    }
+
+    @media (max-width: 460px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .dashboard,
+      .invoice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .screen-card.wide {
+        grid-column: auto;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .outline-pill,
+      .hero-actions .pill {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="주요 메뉴">
+      <a class="brand" href="#home" aria-label="노을테크 홈">
+        <span class="brand-mark">N</span>
+        <span>NoEulTech</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="#home"><span class="icon">⌂</span><span>홈</span></a>
+        <a href="#product"><span class="icon">▶</span><span>노을AI</span></a>
+        <a href="#growth"><span class="icon">↗</span><span>성장 계획</span></a>
+        <a href="#people"><span class="icon">●</span><span>조직과 채용</span></a>
+        <a href="#policy"><span class="icon">◆</span><span>보안 정책</span></a>
+      </nav>
+      <div class="library">
+        <strong>2026 Focus</strong>
+        <span>v2.0 출시, 엔터프라이즈 확장, 일본·동남아 PoC 준비</span>
+      </div>
+    </aside>
+
+    <main class="main" id="home">
+      <header class="topbar">
+        <button class="circle-btn" aria-label="이전 섹션">‹</button>
+        <button class="circle-btn" aria-label="다음 섹션">›</button>
+        <label class="search">
+          <span class="icon">⌕</span>
+          <input type="search" id="siteSearch" placeholder="노을테크 정보 검색">
+        </label>
+        <div class="top-actions">
+          <a class="pill" href="#people">채용 보기</a>
+          <a class="pill primary" href="#product">Start</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">AI Solution · B2B SaaS · Seoul Seongsu</p>
+            <h1 id="hero-title">회계와 세무 업무를 자동화하는 AI 파트너, 노을AI</h1>
+            <p class="lead">노을테크는 중소기업의 반복적인 회계·세무 업무를 줄이고, 부가세·원천세 신고까지 이어지는 자동화 흐름을 만드는 SaaS 기업입니다.</p>
+            <div class="hero-actions">
+              <a class="play" href="#product" aria-label="노을AI 섹션으로 이동">▶</a>
+              <a class="pill primary" href="#growth">2026 목표 보기</a>
+              <a class="outline-pill" href="#people">인재 포지션</a>
+            </div>
+          </div>
+
+          <div class="product-visual" aria-label="노을AI 대시보드 미리보기">
+            <div class="visual-head">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="status-badge">Live AI</span>
+            </div>
+            <div class="dashboard">
+              <div class="screen-card">
+                <span class="mini-label">자동 분류 정확도</span>
+                <strong class="big-number">97.8%</strong>
+                <div class="bars">
+                  <div class="bar"><span style="width: 92%"></span></div>
+                  <div class="bar blue"><span style="width: 76%"></span></div>
+                </div>
+              </div>
+              <div class="screen-card">
+                <span class="mini-label">신고 준비 상태</span>
+                <strong class="big-number">128건</strong>
+                <div class="bars">
+                  <div class="bar orange"><span style="width: 64%"></span></div>
+                  <div class="bar"><span style="width: 88%"></span></div>
+                </div>
+              </div>
+              <div class="screen-card wide">
+                <span class="mini-label">증빙 처리 큐</span>
+                <div class="invoice-grid">
+                  <div class="invoice"><span class="line short"></span><span class="line"></span><span class="line"></span></div>
+                  <div class="invoice"><span class="line short"></span><span class="line"></span><span class="line"></span></div>
+                  <div class="invoice"><span class="line short"></span><span class="line"></span><span class="line"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="product">
+          <div class="section-title">
+            <h2>노을AI 플레이리스트</h2>
+            <p>제품 로드맵을 스포티파이식 카드 흐름으로 정리했습니다.</p>
+          </div>
+          <div class="grid features">
+            <article class="card searchable">
+              <div class="cover tax"><span>1</span></div>
+              <h3>세무 자동화 v2.0</h3>
+              <p>부가세·원천세 자동신고 기능을 추가해 신고 준비부터 제출 전 검토까지 한 번에 연결합니다.</p>
+            </article>
+            <article class="card searchable">
+              <div class="cover enterprise"><span>2</span></div>
+              <h3>엔터프라이즈 라인</h3>
+              <p>매출 1000억 원 이상 중견기업을 대상으로 권한, 승인, 감사 추적 기능을 강화합니다.</p>
+            </article>
+            <article class="card searchable">
+              <div class="cover global"><span>3</span></div>
+              <h3>해외 PoC 준비</h3>
+              <p>일본과 동남아 시장의 세무 환경을 조사하고 현지 파트너 PoC를 준비합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="growth">
+          <div class="section-title">
+            <h2>2026 성장 믹스</h2>
+            <p>2025년 47명에서 2026년 70명 규모로 확장합니다.</p>
+          </div>
+          <div class="grid stats">
+            <article class="card stat searchable">
+              <strong>2021</strong>
+              <span>서울 성수동에서 설립</span>
+            </article>
+            <article class="card stat searchable">
+              <strong>82억</strong>
+              <span>2025년 매출</span>
+            </article>
+            <article class="card stat searchable">
+              <strong>150억</strong>
+              <span>2026년 매출 목표</span>
+            </article>
+            <article class="card stat searchable">
+              <strong>+22명</strong>
+              <span>연말 기준 인력 확장 계획</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="people">
+          <div class="section-title">
+            <h2>조직과 핵심 포지션</h2>
+            <p>프로덕트, AI연구소, 사업본부 중심으로 채용을 확장합니다.</p>
+          </div>
+          <div class="grid two-col">
+            <pre class="org">대표이사 강현우
+├─ 경영지원본부 8명
+│  ├─ 인사팀 3명
+│  ├─ 재무팀 3명
+│  └─ 총무팀 2명
+├─ 프로덕트본부 22명
+│  ├─ 개발팀 12명
+│  ├─ 디자인팀 4명
+│  └─ 프로덕트매니저팀 6명
+├─ 사업본부 12명
+│  ├─ 영업팀 6명
+│  ├─ 마케팅팀 4명
+│  └─ CS팀 2명
+└─ AI연구소 5명</pre>
+            <div class="card">
+              <h3>인사 정책 핵심</h3>
+              <ul class="timeline">
+                <li><span class="step">1</span><span>서류, 1차 실무진, 2차 임원 면접의 3단계 채용 프로세스</span></li>
+                <li><span class="step">2</span><span>분기 1:1 미팅과 연 2회 정식 평가 운영</span></li>
+                <li><span class="step">3</span><span>업적 50%, 역량 30%, 교육 10%, 기여 10% 기준 평가</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid roles">
+            <article class="card role searchable">
+              <span class="role-tag">Backend</span>
+              <h3>백엔드 개발자</h3>
+              <ul>
+                <li>Python/Django 3년 이상</li>
+                <li>AWS, REST API, DB 최적화</li>
+                <li>핀테크·회계 도메인 우대</li>
+              </ul>
+            </article>
+            <article class="card role searchable">
+              <span class="role-tag">ML</span>
+              <h3>ML 엔지니어</h3>
+              <ul>
+                <li>PyTorch 또는 TensorFlow</li>
+                <li>NLP 실무 2년 이상</li>
+                <li>LLM 운영, MLOps 우대</li>
+              </ul>
+            </article>
+            <article class="card role searchable">
+              <span class="role-tag">Sales</span>
+              <h3>엔터프라이즈 영업</h3>
+              <ul>
+                <li>B2B SaaS 영업 3년 이상</li>
+                <li>회계·재무 이해</li>
+                <li>제안서 작성, 계약 클로징</li>
+              </ul>
+            </article>
+            <article class="card role searchable">
+              <span class="role-tag">HRBP</span>
+              <h3>인사담당자</h3>
+              <ul>
+                <li>HR 경력 3년 이상</li>
+                <li>채용, 온보딩, 평가, HRD</li>
+                <li>IT/SaaS 경험 우대</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="policy">
+          <div class="section-title">
+            <h2>일하는 방식과 보안</h2>
+            <p>유연하게 일하되, 개인정보와 평가·급여 정보는 엄격히 다룹니다.</p>
+          </div>
+          <div class="grid benefits">
+            <article class="card searchable">
+              <h3>복리후생</h3>
+              <div class="benefit-list">
+                <span class="chip">식대 월 20만원</span>
+                <span class="chip">교육비 연 100만원</span>
+                <span class="chip">도서구입비 무제한</span>
+                <span class="chip">헬스장 50% 지원</span>
+                <span class="chip">재택근무 주 2회</span>
+                <span class="chip">코어타임 10~16시</span>
+              </div>
+            </article>
+            <article class="card searchable">
+              <h3>보안 원칙</h3>
+              <div class="benefit-list">
+                <span class="chip">개인정보 HR 시스템 관리</span>
+                <span class="chip">외부 LLM 사용 시 마스킹</span>
+                <span class="chip">평가·급여 접근 제한</span>
+                <span class="chip">학습 데이터 개인정보 제외</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="player" aria-label="사이트 상태 바">
+    <div class="now">
+      <span class="thumb" aria-hidden="true"></span>
+      <div>
+        <strong>NoEulAI v2.0</strong>
+        <span>Tax automation roadmap</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="control-buttons">
+        <button class="small-circle" aria-label="이전">‹</button>
+        <button class="small-circle main" aria-label="재생">▶</button>
+        <button class="small-circle" aria-label="다음">›</button>
+      </div>
+      <div class="progress">
+        <span>2025</span>
+        <span class="track"><span></span></span>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="security">
+      <span class="icon">◆</span>
+      개인정보 마스킹 필수
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector('#siteSearch');
+    const searchable = [...document.querySelectorAll('.searchable')];
+    const navLinks = [...document.querySelectorAll('.nav a')];
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      searchable.forEach((item) => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`);
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] });
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
